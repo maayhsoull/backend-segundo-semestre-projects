@@ -1,0 +1,164 @@
+#shift alt p
+
+openapi: 3.0.3
+info:
+  title: Projeto do SENAI Jandira - Professor Marcel
+  description: API destinada a controlar filmes 
+  termsOfService: http://swagger.io/terms/
+  version: 1.4.26
+externalDocs:
+  description: Find out more about Swagger
+  url: http://swagger.io
+servers:
+  - url: http://
+paths:
+
+# ---------------------------------------- FILME ----------------------------------------
+  /v1/senai/locadora/filme:
+    post:
+      tags:
+        - Filme
+      summary: Adiciona um novo filme
+      description: Adiciona um novo filme no banco de dados 
+      requestBody:
+        description: JSON contendo os dados do novo filme a ser inserido no sistema
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Filme'
+        required: true
+      responses:
+        '201':
+          description: Successful operation
+        '400':
+          description: Invalid input
+        '500':
+          description: Error Model
+    get:
+      tags:
+        - Filme
+      summary: Lista todos os filmes
+      description: Listagem de todos os filmes registrados no sistema
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Filme'          
+           
+        '404':
+          description: Not Found
+  /v1/senai/locadora/filme/{id}:
+    get:
+      tags:
+        - Filme
+      summary: Busca um filme pelo ID
+      description: Retorna um filme pelo ID
+      parameters:
+        - name: id
+          in: path
+          description: ID para retornar o filme
+          required: true
+          schema:
+            type: integer
+            format: int64 
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Filme'          
+        '400':
+          description: Invalid ID supplied
+        '404':
+          description: filme not found
+    put:
+      tags:
+        - Filme
+      summary: Atualizar um filme existente pelo id
+      description: Localizar e atualizar um filme buscando pelo id
+      parameters:
+        - name: id
+          in: path
+          description: ID para localizar e atualizar o filme
+          required: true
+          schema: 
+            type: integer
+            format: int64
+      requestBody:
+        description: Dados para atualizar o filme 
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Filme'
+        required: true
+      responses:
+        '200':
+          description: Successful operation
+        '400':
+          description: Invalid ID supplied
+        '404':
+          description: filme not found
+       
+    delete:
+      tags:
+        - Filme
+      summary: Delete filme
+      description: Excluir um filme pelo id
+      parameters:
+        - name: id
+          in: path #url
+          description: ID para localizar o filme
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: successful operation
+        '400':
+          description: Invalid ID supplied
+        '404':
+          description: filme not found
+  
+
+components:
+  schemas:
+  # ------------------------------------ FILME ---------------------------------
+    Filme:
+      required: # ATRIBUTOS OBRIGATORIOS
+        - nome
+        - data_lancamento
+        - duracao
+        - sinopse
+      type: object
+      properties:
+        id:
+          type: integer
+        nome:
+          type: string
+        sinopse:
+          type: string
+        data_lancamento:
+          type: string
+        duracao:
+          type: string
+        valor:
+          type: integer
+        avaliacao:
+          type: integer
+        capa:
+          type: string
+
+  requestBodies:
+    filme:
+      description: Objeto que deve ser enviado no Body das requisicoes
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Filme'
+    
